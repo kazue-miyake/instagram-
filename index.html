@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>竹酔 Instagram投稿ジェネレーター</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700&display=swap');
+
+  :root {
+    --primary: #c8522a;
+    --primary-light: #e8734a;
+    --bg: #fdf6ee;
+    --surface: #ffffff;
+    --surface2: #fff8f2;
+    --text: #2d1a0e;
+    --text-light: #7a5c48;
+    --border: #e8d5c4;
+    --success: #4a8c5c;
+    --shadow: 0 2px 12px rgba(200,82,42,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 18px 20px 14px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(200,82,42,0.3);
+  }
+
+  header h1 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+  }
+
+  header p {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 3px;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  .date-display {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    border: 1px solid var(--border);
+    margin-bottom: 4px;
+  }
+
+  .date-sub {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  .date-picker-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .date-picker-row label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  input[type="date"] {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--surface2);
+    color: var(--text);
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  input[type="date"]:focus {
+    border-color: var(--primary);
+    background: white;
+  }
+
+  .date-reset-btn {
+    background: #f0e0d8;
+    color: var(--primary);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    margin-top: 14px;
+  }
+
+  label:first-of-type { margin-top: 0; }
+
+  .okazu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .okazu-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .okazu-num {
+    width: 24px;
+    height: 24px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  input[type="text"] {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--surface2);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--primary);
+    background: white;
+  }
+
+  input[type="text"]::placeholder {
+    color: #c4a898;
+    font-size: 13px;
+  }
+
+  .btn-add, .btn-remove {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn-add {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-remove {
+    background: #f0e0d8;
+    color: var(--primary);
+  }
+
+  .btn-add:active, .btn-remove:active { opacity: 0.7; }
+
+  .exclude-note {
+    font-size: 11px;
+    color: var(--text-light);
+    background: #fff3ee;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 10px;
+    border: 1px solid #f0d8cc;
+  }
+
+  .weekly-info {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text-light);
+    border: 1px solid var(--border);
+    line-height: 1.7;
+  }
+
+  .generate-btn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    margin-top: 20px;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(200,82,42,0.3);
+  }
+
+  .generate-btn:active {
+    background: var(--primary-light);
+    transform: scale(0.98);
+  }
+
+  .result-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 16px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--primary);
+    display: none;
+  }
+
+  .result-card.show { display: block; }
+
+  .result-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .result-text {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text);
+    white-space: pre-wrap;
+    border: 1px solid var(--border);
+    word-break: break-all;
+  }
+
+  .copy-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 12px;
+    transition: background 0.2s;
+  }
+
+  .copy-btn:active { background: var(--primary-light); }
+
+  .copy-btn.copied {
+    background: var(--success);
+  }
+
+  .photo-guide {
+    background: #f0f7f2;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    border: 1px solid #c8e0d0;
+  }
+
+  .photo-guide-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--success);
+    margin-bottom: 8px;
+  }
+
+  .photo-guide ol {
+    font-size: 12px;
+    color: #3a6b4a;
+    padding-left: 16px;
+    line-height: 2;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .tag {
+    background: #fff0ea;
+    border: 1px solid #f0d0c0;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--primary);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .tag:active { background: #ffd8c8; }
+
+  .hashtags {
+    font-size: 12px;
+    color: #5b8ed6;
+    background: #f0f4fc;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    line-height: 2;
+    border: 1px solid #d0ddf0;
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍱 竹酔 Instagram投稿ジェネレーター</h1>
+  <p>おかずを入力して投稿文を自動生成</p>
+</header>
+
+<div class="container">
+
+  <!-- 日付 -->
+  <div class="card">
+    <div class="card-title">掲載する日付</div>
+    <div class="date-display" id="dateDisplay">読み込み中...</div>
+    <div class="date-sub" id="dateSub"></div>
+    <div class="date-picker-row">
+      <label>日付を変更：</label>
+      <input type="date" id="datePicker" onchange="onDateChange()" />
+      <button class="date-reset-btn" onclick="resetDate()">明日に戻す</button>
+    </div>
+  </div>
+
+  <!-- おかず入力 -->
+  <div class="card">
+    <div class="card-title">明日の日替わりおかず</div>
+    <div class="okazu-list" id="okazuList">
+      <div class="okazu-row">
+        <div class="okazu-num">1</div>
+        <input type="text" placeholder="例：八宝菜" />
+        <button class="btn-remove" onclick="removeOkazu(this)">−</button>
+      </div>
+      <div class="okazu-row">
+        <div class="okazu-num">2</div>
+        <input type="text" placeholder="例：春巻き" />
+        <button class="btn-remove" onclick="removeOkazu(this)">−</button>
+      </div>
+      <div class="okazu-row">
+        <div class="okazu-num">3</div>
+        <input type="text" placeholder="例：バンバンジーサラダ" />
+        <button class="btn-remove" onclick="removeOkazu(this)">−</button>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addOkazu()" style="margin-top:10px; width:100%; border-radius:10px; height:36px;">＋ おかずを追加</button>
+
+    <div class="exclude-note">
+      ※ サラダ菜・うずらの卵など飾りものは除外してください
+    </div>
+
+    <!-- よく使うおかず -->
+    <label style="margin-top:14px;">よく使うおかず（タップで入力）</label>
+    <div class="tag-list" id="tagList">
+      <span class="tag" onclick="addTag(this)">唐揚げ</span>
+      <span class="tag" onclick="addTag(this)">肉じゃが</span>
+      <span class="tag" onclick="addTag(this)">ひじき煮</span>
+      <span class="tag" onclick="addTag(this)">春雨サラダ</span>
+      <span class="tag" onclick="addTag(this)">マカロニサラダ</span>
+      <span class="tag" onclick="addTag(this)">しょうが焼き</span>
+      <span class="tag" onclick="addTag(this)">八宝菜</span>
+      <span class="tag" onclick="addTag(this)">春巻き</span>
+      <span class="tag" onclick="addTag(this)">ハンバーグ</span>
+      <span class="tag" onclick="addTag(this)">アジの南蛮漬け</span>
+    </div>
+  </div>
+
+  <!-- Weekly情報 -->
+  <div class="card">
+    <div class="card-title">Weekly弁当（自動表示）</div>
+    <div class="weekly-info" id="weeklyInfo">読み込み中...</div>
+  </div>
+
+  <!-- 生成ボタン -->
+  <button class="generate-btn" onclick="generate()">📝 投稿文を生成する</button>
+
+  <!-- 結果 -->
+  <div class="result-card" id="resultCard">
+    <div class="result-title">
+      <span>📋 投稿文</span>
+    </div>
+    <div class="result-text" id="resultText"></div>
+    <button class="copy-btn" id="copyBtn" onclick="copyText()">コピーする</button>
+
+    <div class="hashtags" id="hashtags"></div>
+    <button class="copy-btn" style="background:#5b8ed6; margin-top:8px;" onclick="copyHashtags()">ハッシュタグをコピー</button>
+
+    <div class="photo-guide">
+      <div class="photo-guide-title">📸 写真の順番（インスタに貼る順）</div>
+      <ol id="photoGuide"></ol>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const DAYS = ['日','月','火','水','木','金','土'];
+  const WEEKLY_MENUS = {
+    1: { name: 'さばの味噌煮', label: '月' },
+    2: { name: 'とりカラ＆アジ南蛮漬け', label: '火' },
+    3: { name: 'たっぷり豚肉のしょうが焼き', label: '水' },
+    4: { name: 'おろしそグリルハンバーグ', label: '木' },
+    5: { name: '手付け豚カツ＆コロッケ', label: '金' },
+  };
+
+  // 丼野郎情報
+  const DON_YAROU = {
+    name: '贅沢天丼✨',
+    period: '5月7日〜5月29日',
+    price: '1,000円',
+  };
+
+  function getNextBusinessDay(date, offset) {
+    let d = new Date(date);
+    d.setDate(d.getDate() + offset);
+    while (d.getDay() === 0 || d.getDay() === 6) {
+      d.setDate(d.getDate() + 1);
+    }
+    return d;
+  }
+
+  function formatDate(d) {
+    return `${d.getMonth()+1}月${d.getDate()}日（${DAYS[d.getDay()]}）`;
+  }
+
+  function toInputFormat(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,'0');
+    const day = String(d.getDate()).padStart(2,'0');
+    return `${y}-${m}-${day}`;
+  }
+
+  const today = new Date();
+  let targetDate = getNextBusinessDay(today, 1); // デフォルトは明日
+
+  function updateDisplay() {
+    const dayAfter = getNextBusinessDay(targetDate, 1);
+    document.getElementById('dateDisplay').textContent = `掲載日：${formatDate(targetDate)}`;
+    document.getElementById('dateSub').textContent = `明後日分（${formatDate(dayAfter)}）のWeeklyも掲載します`;
+    document.getElementById('datePicker').value = toInputFormat(targetDate);
+
+    const w1 = WEEKLY_MENUS[targetDate.getDay()];
+    const w2 = WEEKLY_MENUS[dayAfter.getDay()];
+    document.getElementById('weeklyInfo').innerHTML =
+      `掲載日（${w1 ? w1.label : DAYS[targetDate.getDay()]}）：${w1 ? w1.name : '平日以外のため表示なし'}<br>` +
+      `翌営業日（${w2 ? w2.label : DAYS[dayAfter.getDay()]}）：${w2 ? w2.name : '平日以外のため表示なし'}<br>` +
+      `<span style="font-size:11px; color:#c4a898;">※ 写真はGoogleドライブから選んでください</span>`;
+  }
+
+  function onDateChange() {
+    const val = document.getElementById('datePicker').value;
+    if (!val) return;
+    const parts = val.split('-');
+    targetDate = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+    updateDisplay();
+  }
+
+  function resetDate() {
+    targetDate = getNextBusinessDay(today, 1);
+    updateDisplay();
+  }
+
+  updateDisplay();
+
+  function addOkazu() {
+    const list = document.getElementById('okazuList');
+    const rows = list.querySelectorAll('.okazu-row');
+    if (rows.length >= 7) return;
+    const num = rows.length + 1;
+    const row = document.createElement('div');
+    row.className = 'okazu-row';
+    row.innerHTML = `
+      <div class="okazu-num">${num}</div>
+      <input type="text" placeholder="おかず名" />
+      <button class="btn-remove" onclick="removeOkazu(this)">−</button>
+    `;
+    list.appendChild(row);
+    row.querySelector('input').focus();
+  }
+
+  function removeOkazu(btn) {
+    const list = document.getElementById('okazuList');
+    const rows = list.querySelectorAll('.okazu-row');
+    if (rows.length <= 1) return;
+    btn.closest('.okazu-row').remove();
+    // 番号振り直し
+    list.querySelectorAll('.okazu-row').forEach((r, i) => {
+      r.querySelector('.okazu-num').textContent = i + 1;
+    });
+  }
+
+  function addTag(el) {
+    const name = el.textContent;
+    const inputs = document.querySelectorAll('#okazuList input');
+    for (let inp of inputs) {
+      if (inp.value === '') {
+        inp.value = name;
+        return;
+      }
+    }
+    addOkazu();
+    setTimeout(() => {
+      const inputs2 = document.querySelectorAll('#okazuList input');
+      inputs2[inputs2.length - 1].value = name;
+    }, 50);
+  }
+
+  function getOkazuList() {
+    const inputs = document.querySelectorAll('#okazuList input');
+    return Array.from(inputs).map(i => i.value.trim()).filter(v => v !== '');
+  }
+
+  function generate() {
+    const okazuList = getOkazuList();
+    if (okazuList.length === 0) {
+      alert('おかずを1つ以上入力してください');
+      return;
+    }
+
+    const dayAfter = getNextBusinessDay(targetDate, 1);
+    const w1 = WEEKLY_MENUS[targetDate.getDay()];
+    const w2 = WEEKLY_MENUS[dayAfter.getDay()];
+
+    const okazuText = okazuList.join('\n');
+
+    const text =
+`deli_chikusui こんにちは♪
+静岡市でお弁当を配達する竹酔です！
+
+${formatDate(targetDate)}のごはん屋弁当は、
+
+${okazuText}
+です！
+
+ごはんが４種類選べます
+プチ 雑穀米（460円）
+普通（520円）
+のり弁（520円）
+おかずのみ（450円）
+※ごはんの種類は他にも
+　五目炒飯・エビピラフ・チキンライス・カレーピラフがあります。
+　おかずとセットで580円
+
+※仕入れ状況により、メニューが一部変更になる場合がございます。
+
+丼野郎は
+　${DON_YAROU.period}販売
+　${DON_YAROU.name}
+特別価格￥${DON_YAROU.price}です。
+（前日昼12時まで予約制/平日のみ受付。）
+
+毎日がはなまるday‼️ Weekly弁当✨
+　管理栄養士監修
+　栄養バランス健康弁当`;
+
+    const hashtags = `#竹酔 #ごはん屋弁当 #静岡市 #静岡弁当 #お弁当配達 #仕出し弁当 #産業給食 #日替わり弁当 #weekly弁当 #管理栄養士監修 #栄養バランス #健康弁当 #丼野郎`;
+
+    document.getElementById('resultText').textContent = text;
+    document.getElementById('hashtags').textContent = hashtags;
+
+    // 写真ガイド
+    const guide = document.getElementById('photoGuide');
+    guide.innerHTML = `
+      <li>日替わり見本写真（今日撮影したもの）</li>
+      <li>Weekly ${w1 ? w1.label + '曜：' + w1.name : '明日分'}</li>
+      <li>Weekly ${w2 ? w2.label + '曜：' + w2.name : '明後日分'}</li>
+      <li>Weekly週間一覧</li>
+      <li>丼野郎（贅沢天丼）</li>
+    `;
+
+    const card = document.getElementById('resultCard');
+    card.classList.add('show');
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function copyText() {
+    const text = document.getElementById('resultText').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'コピーしました！✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'コピーする';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  function copyHashtags() {
+    const text = document.getElementById('hashtags').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      alert('ハッシュタグをコピーしました！');
+    });
+  }
+</script>
+</body>
+</html>
+
+
+
+
+
+
