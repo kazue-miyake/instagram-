@@ -489,13 +489,6 @@
     5: { name: '手付け豚カツ＆コロッケ', label: '金' },
   };
 
-  // 丼野郎情報
-  const DON_YAROU = {
-    name: '贅沢天丼✨',
-    period: '5月7日〜5月29日',
-    price: '1,000円',
-  };
-
   function getNextBusinessDay(date, offset) {
     let d = new Date(date);
     d.setDate(d.getDate() + offset);
@@ -621,7 +614,7 @@ ${okazuText}
 ごはんが４種類選べます
 プチ 雑穀米（460円）
 普通（520円）
-のり弁（520円）
+白ごはん大（580円）
 おかずのみ（450円）
 ※ごはんの種類は他にも
 　五目炒飯・エビピラフ・チキンライス・カレーピラフがあります。
@@ -629,17 +622,11 @@ ${okazuText}
 
 ※仕入れ状況により、メニューが一部変更になる場合がございます。
 
-丼野郎は
-　${DON_YAROU.period}販売
-　${DON_YAROU.name}
-特別価格￥${DON_YAROU.price}です。
-（前日昼12時まで予約制/平日のみ受付。）
-
 毎日がはなまるday‼️ Weekly弁当✨
 　管理栄養士監修
 　栄養バランス健康弁当`;
 
-    const hashtags = `#竹酔 #ごはん屋弁当 #静岡市 #静岡弁当 #お弁当配達 #仕出し弁当 #産業給食 #日替わり弁当 #weekly弁当 #管理栄養士監修 #栄養バランス #健康弁当 #丼野郎`;
+    const hashtags = `#竹酔 #ごはん屋弁当 #静岡市 #静岡弁当 #お弁当配達 #仕出し弁当 #産業給食 #日替わり弁当 #weekly弁当 #管理栄養士監修 #栄養バランス #健康弁当`;
 
     document.getElementById('resultText').textContent = text;
     document.getElementById('hashtags').textContent = hashtags;
@@ -651,7 +638,6 @@ ${okazuText}
       <li>Weekly ${w1 ? w1.label + '曜：' + w1.name : '明日分'}</li>
       <li>Weekly ${w2 ? w2.label + '曜：' + w2.name : '明後日分'}</li>
       <li>Weekly週間一覧</li>
-      <li>丼野郎（贅沢天丼）</li>
     `;
 
     const card = document.getElementById('resultCard');
@@ -681,9 +667,6 @@ ${okazuText}
 </script>
 </body>
 </html>
-
-
-
 
 
 
